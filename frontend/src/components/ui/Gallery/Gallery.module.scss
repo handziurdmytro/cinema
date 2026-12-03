@@ -1,0 +1,22 @@
+@use '@/styles/variables' as *;
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, min($gallery-size, 100%));
+  justify-content: center;
+  gap: $spacing-md;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  overflow: hidden;
+  border-radius: $radius;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}

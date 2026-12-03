@@ -1,0 +1,19 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.label {
+  color: var(--color-text-muted);
+}
+
+.button {
+  @include button-secondary;
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,21 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-xl;
+}
+
+.button {
+  @include button-secondary;
+  min-width: 40px;
+}
+
+.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
