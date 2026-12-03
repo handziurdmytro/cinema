@@ -1,0 +1,43 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-width: 760px;
+  margin-bottom: $spacing-xl;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  @include card;
+  padding: $spacing-lg;
+
+  h3 {
+    margin-bottom: $spacing-sm;
+    color: var(--color-accent);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+}

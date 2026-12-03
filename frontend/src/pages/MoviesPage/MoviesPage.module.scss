@@ -1,0 +1,6 @@
+@use '@/styles/variables' as *;
+
+.count {
+  margin-bottom: $spacing-md;
+  color: var(--color-text-muted);
+}

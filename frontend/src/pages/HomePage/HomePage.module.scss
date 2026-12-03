@@ -1,0 +1,23 @@
+@use '@/styles/variables' as *;
+
+.intro {
+  max-width: 720px;
+  margin-bottom: $spacing-xl;
+  color: var(--color-text-muted);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-md;
+
+  h2 {
+    margin-bottom: $spacing-md;
+  }
+}
+
+.more {
+  color: var(--color-accent);
+}

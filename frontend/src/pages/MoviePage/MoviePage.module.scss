@@ -1,0 +1,63 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.movie {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+  }
+}
+
+.poster {
+  width: 100%;
+  height: auto;
+  border-radius: $radius;
+
+  @include mobile {
+    max-width: 240px;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  h1 {
+    margin-bottom: 0;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin: 0;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: $spacing-md;
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.description {
+  max-width: 680px;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
