@@ -1,0 +1,91 @@
+@use "variables" as *;
+
+:root {
+  --color-bg: #0f0f12;
+  --color-surface: #1a1a20;
+  --color-surface-hover: #24242c;
+  --color-text: #e6e6eb;
+  --color-text-muted: #9a9aa5;
+  --color-accent: #ffe018;
+  --color-accent-hover: #f6ff48;
+  --color-border: #2a2a33;
+  --color-success: #2ecc71;
+  --color-error: #ff6b6b;
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: $spacing-lg;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: $spacing-md;
+  font-size: 1.4rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
