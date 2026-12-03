@@ -1,0 +1,36 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.breadcrumbs {
+  padding: $spacing-sm $spacing-lg;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+
+  @include mobile {
+    padding: $spacing-sm $spacing-md;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  color: var(--color-text-muted);
+
+  & + &::before {
+    content: '/';
+    margin: 0 $spacing-sm;
+  }
+}
+
+.link {
+  color: var(--color-text);
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}

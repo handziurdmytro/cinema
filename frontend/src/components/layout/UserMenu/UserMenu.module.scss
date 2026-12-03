@@ -1,0 +1,39 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.signOut {
+  @include button-secondary;
+  padding: $spacing-xs $spacing-sm;
+  font-size: 0.85rem;
+}
+
+.signIn {
+  color-scheme: light;
+}
+
+.error {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}

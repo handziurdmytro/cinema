@@ -1,0 +1,49 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.sidebar {
+  width: $sidebar-width;
+  overflow-y: auto;
+  padding: $spacing-md 0;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding-top: $spacing-xs;
+  padding-bottom: $spacing-xs;
+  padding-right: $spacing-md;
+  transition: color $transition;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+@for $level from 0 through 3 {
+  .level#{$level} {
+    padding-left: $spacing-md + $level * $sidebar-indent;
+  }
+}
+
+.level0 {
+  font-weight: 600;
+}
+
+.group {
+  color: var(--color-text-muted);
+}
+
+.active {
+  color: var(--color-accent);
+}
