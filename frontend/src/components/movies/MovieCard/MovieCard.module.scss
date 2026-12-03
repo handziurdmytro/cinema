@@ -1,0 +1,49 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.card {
+  @include card;
+  overflow: hidden;
+  transition:
+    transform $transition,
+    border-color $transition;
+
+  &:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+  }
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+}
+
+.title {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.genres {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.meta {
+  font-size: 0.85rem;
+}

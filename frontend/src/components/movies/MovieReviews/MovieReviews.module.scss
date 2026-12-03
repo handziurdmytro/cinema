@@ -1,0 +1,7 @@
+@use '@/styles/variables' as *;
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}

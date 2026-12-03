@@ -1,0 +1,35 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(140px, 1fr)) auto;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search {
+  @include tablet {
+    grid-column: 1 / -1;
+  }
+
+  @include mobile {
+    grid-column: auto;
+  }
+}
+
+.field {
+  @include field;
+}
+
+.reset {
+  @include button-secondary;
+}

@@ -1,0 +1,90 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.wrapper {
+  @include card;
+  padding: $spacing-lg;
+
+  @include mobile {
+    padding: $spacing-md $spacing-sm;
+  }
+}
+
+.screen {
+  margin: 0 auto $spacing-lg;
+  width: 80%;
+  padding-bottom: $spacing-xs;
+  border-bottom: 4px solid var(--color-accent);
+  border-radius: 50%;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  overflow-x: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.rowLabel {
+  width: 24px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.seat {
+  display: inline-block;
+  width: clamp(18px, 4vw, 30px);
+  height: clamp(18px, 4vw, 30px);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px 6px 3px 3px;
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background $transition;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+}
+
+.selected {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.occupied {
+  background: var(--color-border);
+  color: transparent;
+  cursor: not-allowed;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+
+  .seat {
+    width: 16px;
+    height: 16px;
+    margin-right: $spacing-xs;
+    cursor: default;
+  }
+}

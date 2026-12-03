@@ -1,0 +1,59 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.days {
+  display: flex;
+  gap: $spacing-sm;
+  overflow-x: auto;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-xs;
+}
+
+.day {
+  @include button-secondary;
+  flex-shrink: 0;
+  text-transform: capitalize;
+}
+
+.activeDay {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.sessions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  padding: 0;
+  list-style: none;
+}
+
+.session {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: $spacing-sm $spacing-md;
+  transition: border-color $transition;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+}
+
+.past {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.time {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.hall,
+.price {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
