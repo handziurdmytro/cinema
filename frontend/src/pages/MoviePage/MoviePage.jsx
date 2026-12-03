@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import { MovieReviews } from '@/components/movies/MovieReviews/MovieReviews'
 import { SessionPicker } from '@/components/movies/SessionPicker/SessionPicker'
 import { ErrorMessage } from '@/components/ui/ErrorMessage/ErrorMessage'
+import { Gallery } from '@/components/ui/Gallery/Gallery'
 import { ShareButtons } from '@/components/ui/ShareButtons/ShareButtons'
 import { Spinner } from '@/components/ui/Spinner/Spinner'
 import { CINEMA } from '@/constants/cinema'
@@ -57,6 +58,13 @@ export function MoviePage() {
         <h2>Розклад сеансів</h2>
         <SessionPicker movieId={movie.id} />
       </section>
+
+      {movie.frames.length > 0 && (
+        <section className={styles.section}>
+          <h2>Кадри</h2>
+          <Gallery images={movie.frames} />
+        </section>
+      )}
 
       <MovieReviews key={movie.id} movieId={movie.id} />
     </>

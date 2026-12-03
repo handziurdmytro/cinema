@@ -10,6 +10,7 @@ const TMDB_URL = 'https://api.themoviedb.org/3'
 const TMDB_IMAGE_URL = 'https://image.tmdb.org/t/p'
 const NOW_PLAYING_PAGES = 3
 const SESSION_GROUPS = 4
+const FRAMES_COUNT = 9
 
 const cache = new Map()
 
@@ -84,13 +85,21 @@ export function getMovies() {
 export function getMovie(id) {
   return cached(`movie:${id}`, async () => {
     try {
-      const raw = await tmdbRequest(`/movie/${Number(id)}`, { append_to_response: 'credits' })
+      const raw = await tmdbRequest(`/movie/${Number(id)}`, {
+        append_to_response: 'credits,images',
+        include_image_language: 'null',
+      })
       return {
         ...toMovie(raw),
         poster: `${TMDB_IMAGE_URL}/w500${raw.poster_path}`,
         duration: raw.runtime,
         director: raw.credits.crew.find((member) => member.job === 'Director')?.name,
         cast: raw.credits.cast.slice(0, 5).map((member) => member.name),
+        frames: raw.images.backdrops.slice(0, FRAMES_COUNT).map((frame) => ({
+          id: frame.file_path,
+          src: `${TMDB_IMAGE_URL}/w780${frame.file_path}`,
+          alt: `Кадр з фільму «${raw.title}»`,
+        })),
       }
     } catch (error) {
       if (error.status === 404) throw new ApiError('Фільм не знайдено', 404)
@@ -101,10 +110,6 @@ export function getMovie(id) {
 
 export function getHalls() {
   return cached('halls', () => fetchJson('/data/halls.json'))
-}
-
-export function getGallery() {
-  return cached('gallery', () => fetchJson('/data/gallery.json'))
 }
 
 export async function getMovieSessions(movieId) {

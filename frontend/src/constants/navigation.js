@@ -1,17 +1,14 @@
 import { GENRES } from './genres'
 
+const CINEMA_MENU = [
+  { label: 'Про нас', to: '/about' },
+  { label: 'Контакти', to: '/contacts' },
+]
+
 export const MAIN_MENU = [
   { label: 'Головна', to: '/' },
-  {
-    label: 'Кінотеатр',
-    to: '/about',
-    children: [
-      { label: 'Про нас', to: '/about' },
-      { label: 'Зали та галерея', to: '/halls' },
-    ],
-  },
+  { label: 'Кінотеатр', to: '/about', children: CINEMA_MENU },
   { label: 'Афіша', to: '/movies' },
-  { label: 'Контакти', to: '/contacts' },
 ]
 
 export const SIDEBAR_MENU = [
@@ -28,13 +25,5 @@ export const SIDEBAR_MENU = [
       },
     ],
   },
-  {
-    label: 'Кінотеатр',
-    to: '/about',
-    children: [
-      { label: 'Про нас', to: '/about' },
-      { label: 'Зали та галерея', to: '/halls' },
-      { label: 'Контакти', to: '/contacts' },
-    ],
-  },
+  { label: 'Кінотеатр', to: '/about', children: CINEMA_MENU },
 ]
